@@ -60,7 +60,7 @@ const Footer = () => {
         </div>
 
         <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <span>© {new Date().getFullYear()} MediAstris Inc. All rights reserved.</span>
+          <span>© 2026 MediAstris Inc. All rights reserved.</span>
         </div>
       </footer>
     </div>

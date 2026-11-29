@@ -39,6 +39,12 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-8 text-lg font-medium text-[#0D1B2A]">
           <Link
+            href="/why-choose-us"
+            className={`hover:text-[#D4AF6A] transition-colors tracking-wide ${focus}`}
+          >
+            Why Choose Us?
+          </Link>
+          <Link
             href="/services"
             className={`hover:text-[#D4AF6A] transition-colors tracking-wide ${focus}`}
           >
@@ -46,7 +52,7 @@ export default function Navbar() {
           </Link>
           
           <Link
-            href="#how-it-works"
+            href="/#how-it-works"
             className={`hover:text-[#D4AF6A] transition-colors tracking-wide ${focus}`}
           >
             How It Works
