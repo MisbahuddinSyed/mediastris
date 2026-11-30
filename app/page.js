@@ -192,14 +192,14 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Asymmetric Framed Photography with Overlapping Architectural Accent */}
-            <div className="lg:col-span-5 relative">
+            <div className="hidden lg:block lg:col-span-5 relative">
               {/* Offset Champagne Brass Frame */}
               <div
                 aria-hidden="true"
                 className="hidden sm:block absolute -top-4 -right-4 w-full h-full border border-[#B8924A]/60 pointer-events-none"
               />
 
-              <div className="relative left-4 aspect-[4/5] w-full overflow-hidden bg-[#0D1B2A] shadow-2xl">
+              <div className="relative hidden md:block left-4 aspect-[4/5] w-full overflow-hidden bg-[#0D1B2A] shadow-2xl">
                 <img
                   src="/office.jpg"
                   alt=""
@@ -208,7 +208,7 @@ export default function HomePage() {
                 {/* Subtle bottom dark vignette for depth */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/55 via-[#0D1B2A]/10 to-transparent"
+                  className="absolute  inset-0 bg-gradient-to-t from-[#0D1B2A]/55 via-[#0D1B2A]/10 to-transparent"
                 />
               </div>
 
@@ -219,7 +219,7 @@ export default function HomePage() {
 
           {/* Integrated Dual-Track Audience Pathways — Structured Architectural Split */}
           <div className="relative top-20 z-20 mt-14 lg:-mt-10 lg:mr-16 bg-[#0D1B2A] text-white shadow-[0_24px_60px_-15px_rgba(13,27,42,0.3)] border border-[#0D1B2A]">
-            <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/15">
+            <div className="grid md:grid-cols-2  divide-y md:divide-y-0 md:divide-x divide-white/15">
               {/* Pathway 1: Hospitals & Clinics */}
               <div className="group p-8 sm:p-10 lg:p-11 flex flex-col justify-between transition-colors duration-300 hover:bg-[#13263A]">
                 <div>
