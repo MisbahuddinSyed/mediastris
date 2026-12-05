@@ -52,40 +52,8 @@ const servicesData = [
     ],
   },
   {
-    id: 'insurance-support',
-    number: '02',
-    shortLabel: 'Insurance Operations Desk',
-    title: 'Insurance Support System to Hospitals',
-    icon: ShieldCheck,
-    paragraphs: [
-      'At Mediastris, our Insurance Operations Desk acts as a bridge between patients, hospital staff, and insurance partners (TPAs) to make healthcare completely stress-free. We streamline the entire claims journey from the moment of admission—fast-tracking pre-authorization approvals, minimizing claim rejections, eliminate long discharge delays, protect the hospital\'s financial health, and ensure your patients experience smooth, seamless cashless care when they need it most. Our largest department manages insurance desk operations, empanelment processes, TPA relationships, and claim lifecycle management for client institutions across India.',
-    ],
-    focusAreas: [
-      'Pre-authorization approvals from admission',
-      'TPA relationships & coordination',
-      'Minimizing claim rejections & discharge delays',
-      'End-to-end claim lifecycle management across India',
-    ],
-  },
-  {
-    id: 'hospital-operations',
-    number: '03',
-    shortLabel: 'Operations & Administration',
-    title: 'Hospital Operations and Administration Support System to Hospitals',
-    icon: Layers,
-    paragraphs: [
-      'Our Hospital Administration services optimize your day-to-day operations to create a seamless, well-structured environment for both staff and patients. Our experts provide end-to-end guidance in organizational design, tailored HR systems, patient flow management, facility management, and regulatory registration support. By redesigning administrative workflows and removing operational friction, we ensure your healthcare facility runs like clockwork—improving bed turnaround times, reducing burnout among healthcare professionals, and allowing your leadership team to focus on strategic growth and clinical excellence.',
-    ],
-    focusAreas: [
-      'Organizational design & tailored HR systems',
-      'Patient flow & bed turnaround optimization',
-      'Facility management & workflow redesign',
-      'Regulatory registration support',
-    ],
-  },
-  {
     id: 'claims-advisory',
-    number: '04',
+    number: '02',
     shortLabel: 'Claims & Denial Resolution',
     title: 'Healthcare Claims and Advisory Solution Support System to Hospitals',
     icon: FileCheck2,
@@ -117,10 +85,59 @@ const servicesData = [
     ],
     quote:
       '"A denied claim isn\'t a final verdict—it is just the beginning of the negotiation. Let us do the talking."',
+    focusAreas: [
+      'Claim rejection analysis',
+      'Documentation support',
+      'Appeal preparation',
+      'Insurance follow-ups',
+    ],
+  },
+  {
+    id: 'quality-management',
+    number: '03',
+    shortLabel: 'Quality Management',
+    title: 'Quality Management and Accreditation',
+    icon: ShieldCheck,
+    paragraphs: [
+      "Quality management in a hospital isn't just about passing inspections or hanging certificates on the wall—it’s about creating a system where bad outcomes are systematically prevented, and every patient gets safe, consistent care.In a healthcare setting, Quality Management (QM) is the continuous process of monitoring, evaluating, and improving every service the hospital provides, from the clinical side down to the administrative workflows.",
+    ],
+    focusAreas: [],
+  },
+  {
+    id: 'revenue-cycle',
+    number: '04',
+    shortLabel: 'Insurance and Revenue',
+    title: 'Revenue Cycle and Management Support',
+    icon: ShieldCheck,
+    paragraphs: [
+      'Insurance Revenue Solutions help healthcare and insurance businesses get paid faster. We create a system that make sure you get the exact revenue generation. We at Mediastris Healthcare are committed to transforming healthcare institutions into high-performing in daily operations by streamlining your entire revenue cycle and optimizing insurance desk operations.',
+    ],
+    focusAreas: [],
+  },
+  {
+    id: 'branding',
+    number: '05',
+    shortLabel: 'Branding',
+    title: 'Branding and Marketing',
+    icon: ShieldCheck,
+  },
+  {
+    id: 'administraion',
+    number: '06',
+    shortLabel: 'Administration',
+    title: ' ⁠Hospital operation and Administrative Support',
+    icon: ShieldCheck,
+  },
+  {
+    id: 'medico',
+    number: '07',
+    shortLabel: 'Legal support',
+    title: ' Medico Legal support',
+    icon: ShieldCheck,
   },
   {
     id: 'home-healthcare',
-    number: '05',
+    number: '08',
     shortLabel: 'Post-Acute & Home Care',
     title: 'Home Healthcare',
     icon: HeartPulse,
@@ -180,7 +197,6 @@ export default function ServicesPage() {
           1. HERO SECTION — Asymmetric Editorial Composition + Practice Index
          ===================================================================== */}
       <section className="relative overflow-hidden bg-[#FAF8F4] border-b border-[#0D1B2A]/12">
-        {/* Subtle vertical editorial grid lines matching Home Page */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-12"
@@ -192,7 +208,6 @@ export default function ServicesPage() {
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-20 lg:pt-24 lg:pb-28">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-12 items-start">
-            {/* Left Column: Editorial Headline */}
             <div className="lg:col-span-7 z-10">
               <div className="w-12 h-[2px] bg-[#B8924A] mb-8" />
 
@@ -221,7 +236,6 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            {/* Right Column: Architectural Quick-Jump Directory */}
             <div className="lg:col-span-5 relative">
               <div
                 aria-hidden="true"
@@ -237,7 +251,7 @@ export default function ServicesPage() {
                     Practice Directory
                   </span>
                   <span className="text-xs font-semibold tracking-[0.16em] text-[#526071]">
-                    05 Pillars
+                    08 Services
                   </span>
                 </div>
 
@@ -307,7 +321,6 @@ export default function ServicesPage() {
                 </p>
               ))}
 
-              {/* Empanelment Networks Matrix */}
               <dl className="pt-6 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#0D1B2A]/20">
                 {servicesData[0].highlights.map((scheme) => (
                   <div
@@ -447,13 +460,12 @@ export default function ServicesPage() {
       {/* =====================================================================
           5. SERVICE 04 — Healthcare Claims and Advisory Solution (Midnight Navy)
          ===================================================================== */}
-      
 
       {/* =====================================================================
           6. SERVICE 05 — Home Healthcare
          ===================================================================== */}
       <section
-        id={servicesData[4].id}
+        id={servicesData[7].id}
         className="scroll-mt-24 py-24 sm:py-32 px-6 lg:px-12 bg-[#FAF8F4] border-b border-[#0D1B2A]/12 text-[#0D1B2A]"
       >
         <div className="max-w-7xl mx-auto">
@@ -461,18 +473,18 @@ export default function ServicesPage() {
             <div className="lg:col-span-5 lg:sticky lg:top-28">
               <div className="flex items-center gap-3 mb-6">
                 <span className="text-xs font-semibold tracking-[0.2em] text-[#B8924A]">
-                  05
+                  08
                 </span>
                 <span className="w-8 h-[1px] bg-[#B8924A]" />
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#526071]">
-                  {servicesData[4].shortLabel}
+                  {servicesData[7].shortLabel}
                 </span>
               </div>
 
               <h2
                 className={`${serif} text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.14] text-[#0D1B2A]`}
               >
-                {servicesData[4].title}
+                {servicesData[7].title}
               </h2>
 
               <div className="mt-8 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#8E6B29]">
@@ -482,7 +494,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              {servicesData[4].paragraphs.map((paragraph, idx) => (
+              {servicesData[7].paragraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
                   className="text-[#4A5568] text-base sm:text-lg leading-relaxed"
@@ -492,7 +504,7 @@ export default function ServicesPage() {
               ))}
 
               <ul className="pt-4 border-t border-[#0D1B2A]/15 grid sm:grid-cols-2 gap-4">
-                {servicesData[4].focusAreas.map((item) => (
+                {servicesData[7].focusAreas.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 text-sm sm:text-base text-[#0D1B2A] font-medium"

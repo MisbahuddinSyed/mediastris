@@ -85,6 +85,16 @@ const leaders = [
     role: 'HOD QMS (Quality Management System)',
     text: 'Sophie Paul is a healthcare management professional with a PGDM in Healthcare Management and over 10 years of extensive experience in healthcare quality management, hospital administration, and accreditation consulting. Sophie is a trained and certified professional in NABH 5th Edition Accreditation Standards and NABH Entry Level 2nd Edition Standards. She has successfully guided healthcare organizations in developing quality systems, implementing accreditation requirements, drafting policies and standard operating procedures (SOPs), conducting internal audits, and establishing continuous quality improvement programs.',
   },
+
+  {
+    role: 'Legal AdvisorsTeam ',
+    members: [
+      'Advocate Salik Khan',
+      'Advocate Ayman Khan',
+      'Advocate Priyanka Chawre',
+    ],
+    text: 'Our Legal Advisory Team comprises experienced legal professionals dedicated to providing legal guidance and advisory support across healthcare, regulatory compliance, medico-legal matters, and organizational requirements. They work towards ensuring legal clarity, regulatory adherence, and effective resolution of legal challenges faced by healthcare institutions.',
+  },
 ];
 
 const servicesOverview = [
@@ -171,14 +181,14 @@ function Reveal({ children, className = '', delay = 0 }) {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-  ([entry]) => {
-    if (entry.isIntersecting) {
-      setVisible(true);
-      observer.unobserve(el);
-    }
-  },
-  { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
-);
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -187,9 +197,8 @@ function Reveal({ children, className = '', delay = 0 }) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
-      } ${className}`}
+      className={`transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+        } ${className}`}
     >
       {children}
     </div>
@@ -237,7 +246,7 @@ export default function AboutPage() {
             </div>
 
             {/* Right Column: Framed Healthcare Imagery with Gold Frame */}
-            
+
           </div>
         </div>
       </section>
@@ -288,7 +297,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-    
+
 
       {/* =====================================================================
           4. CORE PILLARS OF EXPERTISE — Architectural Grid
@@ -376,6 +385,19 @@ export default function AboutPage() {
                       {p.name}
                     </h3>
                     <div className="w-8 h-[1px] bg-[#0D1B2A]/20 my-5" />
+                    {p.members && (
+                      <div className="mb-4 space-y-1">
+                        {p.members.map((member) => (
+                          <p
+                            key={member}
+                            className={`${serif} text-2xl sm:text-3xl font-semibold text-[#0D1B2A] mt-2`}
+                          >
+                            {member}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
                     <p className="text-[#4A5568] text-sm sm:text-base leading-relaxed">
                       {p.text}
                     </p>
