@@ -11,9 +11,7 @@ import {
   ShieldCheck,
   UserCheck,
   ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
+  MessageCircle,
 } from 'lucide-react';
 
 const cormorant = Cormorant_Garamond({
@@ -107,14 +105,12 @@ const serviceAreas = [
   { city: 'Indore', region: 'Madhya Pradesh' },
 ];
 
-const initialFormState = {
-  fullName: '',
-  email: '',
-  phone: '',
-  role: 'Hospital',
-  subject: '',
-  message: '',
-};
+// Replace with your WhatsApp number in international format without '+' or spaces, e.g. '919876543210'
+const WHATSAPP_NUMBER = '[WhatsApp Number Placeholder — Add in Config]';
+const WHATSAPP_DEFAULT_MESSAGE = encodeURIComponent(
+  'Hello Mediastris Healthcare LLP, I would like to connect regarding an inquiry.'
+);
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_DEFAULT_MESSAGE}`;
 
 /* Subtle viewport reveal wrapper — restrained, editorial motion */
 function Reveal({ children, className = '', delay = 0 }) {
@@ -151,104 +147,10 @@ function Reveal({ children, className = '', delay = 0 }) {
 }
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState(initialFormState);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
-  const [feedbackMessage, setFeedbackMessage] = useState('');
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-    if (status === 'success' || status === 'error') {
-      setStatus('idle');
-      setFeedbackMessage('');
-    }
-  }
-
-  function validateForm(values) {
-    const nextErrors = {};
-
-    if (!values.fullName.trim()) {
-      nextErrors.fullName = 'Please enter your full name.';
-    }
-
-    if (!values.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-
-    if (!values.phone.trim()) {
-      nextErrors.phone = 'Please enter your phone number.';
-    } else if (values.phone.replace(/\D/g, '').length < 7) {
-      nextErrors.phone = 'Please enter a valid phone number.';
-    }
-
-    if (!values.role.trim()) {
-      nextErrors.role = 'Please select who you are contacting as.';
-    }
-
-    if (!values.subject.trim()) {
-      nextErrors.subject = 'Please enter a subject.';
-    }
-
-    if (!values.message.trim()) {
-      nextErrors.message = 'Please enter your message.';
-    } else if (values.message.trim().length < 10) {
-      nextErrors.message = 'Please provide a few more details (at least 10 characters).';
-    }
-
-    return nextErrors;
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const validationErrors = validateForm(formData);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setStatus('error');
-      setFeedbackMessage('Please review the highlighted fields before submitting.');
-      return;
-    }
-
-    setErrors({});
-    setStatus('submitting');
-    setFeedbackMessage('');
-
-    try {
-      // TODO: Connect your real backend API endpoint here, e.g.:
-      // const response = await fetch('/api/contact', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(formData),
-      // });
-      // if (!response.ok) throw new Error('Submission failed');
-
-      // Simulated brief UI state transition without pretending backend delivery occurred
-      await new Promise((resolve) => setTimeout(resolve, 450));
-
-      setStatus('success');
-      setFeedbackMessage(
-        'Form validated locally. Connect a backend API route (such as /api/contact) in handleSubmit to transmit submissions.'
-      );
-      setFormData(initialFormState);
-    } catch {
-      setStatus('error');
-      setFeedbackMessage(
-        'Unable to process your request right now. Please try again or check your API connection.'
-      );
-    }
-  }
-
   return (
     <div
       className={`pt-20 ${sans} w-full bg-[#FAF8F4] text-[#0D1B2A] antialiased selection:bg-[#B8924A]/20 selection:text-[#0D1B2A]`}
     >
-      
-
       {/* =====================================================================
           2. CONTACT INFORMATION — Dedicated Desk Channels (Typographic Layout)
          ===================================================================== */}
@@ -263,8 +165,6 @@ export default function ContactPage() {
                 Reach the right desk directly
               </h2>
             </div>
-
-            
           </Reveal>
 
           <Reveal delay={100}>
@@ -318,7 +218,7 @@ export default function ContactPage() {
       </section>
 
       {/* =====================================================================
-          3. CONTACT FORM — Controlled React State, Validation & API Hook
+          3. SEND US A MESSAGE — Direct WhatsApp Contact Option
          ===================================================================== */}
       <section className="py-24 sm:py-32 px-6 lg:px-12 bg-[#FAF8F4] border-b border-[#0D1B2A]/12 text-[#0D1B2A]">
         <div className="max-w-7xl mx-auto">
@@ -334,252 +234,49 @@ export default function ContactPage() {
               <p className="mt-5 text-[#4A5568] text-base leading-relaxed">
                 Share a brief overview of your hospital&apos;s operational or empanelment needs, or tell us about an insurance claim or appeal you need assistance with.
               </p>
-
-              
             </Reveal>
 
-            {/* Right Column: Editorial Form */}
+            {/* Right Column: WhatsApp Contact Option */}
             <Reveal delay={100} className="lg:col-span-7">
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="bg-[#F3EFE6] border border-[#0D1B2A]/15 p-7 sm:p-10 lg:p-12 space-y-6"
-              >
-                {status === 'success' && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="p-4 sm:p-5 bg-[#FAF8F4] border-l-2 border-[#B8924A] border border-[#0D1B2A]/15 flex items-start gap-3.5 text-sm text-[#0D1B2A]"
-                  >
-                    <CheckCircle2 className="w-5 h-5 text-[#8E6B29] shrink-0 mt-0.5 stroke-[1.75]" />
-                    <div>
-                      <p className="font-semibold">Inquiry ready for backend integration</p>
-                      <p className="mt-1 text-[#4A5568] leading-relaxed">{feedbackMessage}</p>
-                    </div>
-                  </div>
-                )}
-
-                {status === 'error' && feedbackMessage && (
-                  <div
-                    role="alert"
-                    aria-live="assertive"
-                    className="p-4 sm:p-5 bg-[#FAF8F4] border-l-2 border-[#991B1B] border border-[#991B1B]/25 flex items-start gap-3.5 text-sm text-[#0D1B2A]"
-                  >
-                    <AlertCircle className="w-5 h-5 text-[#991B1B] shrink-0 mt-0.5 stroke-[1.75]" />
-                    <div>
-                      <p className="font-semibold text-[#991B1B]">Please check your form</p>
-                      <p className="mt-1 text-[#4A5568] leading-relaxed">{feedbackMessage}</p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {/* Full Name */}
-                  <div>
-                    <label
-                      htmlFor="fullName"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                    >
-                      Full Name <span className="text-[#8E6B29]">*</span>
-                    </label>
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      placeholder="Your full name"
-                      aria-invalid={Boolean(errors.fullName)}
-                      aria-describedby={errors.fullName ? 'fullName-error' : undefined}
-                      className={`w-full bg-[#FAF8F4] border ${
-                        errors.fullName ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                      } px-4 py-3 text-sm text-[#0D1B2A] placeholder:text-[#526071]/70 transition-colors ${focus}`}
-                    />
-                    {errors.fullName && (
-                      <p id="fullName-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                        {errors.fullName}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email Address */}
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                    >
-                      Email Address <span className="text-[#8E6B29]">*</span>
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="name@example.com"
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? 'email-error' : undefined}
-                      className={`w-full bg-[#FAF8F4] border ${
-                        errors.email ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                      } px-4 py-3 text-sm text-[#0D1B2A] placeholder:text-[#526071]/70 transition-colors ${focus}`}
-                    />
-                    {errors.email && (
-                      <p id="email-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
+              <div className="bg-[#F3EFE6] border border-[#0D1B2A]/15 p-7 sm:p-10 lg:p-12 space-y-6">
+                <div className="flex items-center gap-3">
+                  <MessageCircle className="w-5 h-5 text-[#8E6B29] stroke-[1.75]" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8E6B29]">
+                    Direct Messaging
+                  </span>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {/* Phone Number */}
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                    >
-                      Phone Number <span className="text-[#8E6B29]">*</span>
-                    </label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Enter phone number"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? 'phone-error' : undefined}
-                      className={`w-full bg-[#FAF8F4] border ${
-                        errors.phone ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                      } px-4 py-3 text-sm text-[#0D1B2A] placeholder:text-[#526071]/70 transition-colors ${focus}`}
-                    />
-                    {errors.phone && (
-                      <p id="phone-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
+                <h3
+                  className={`${serif} text-2xl sm:text-[1.85rem] font-semibold text-[#0D1B2A] leading-snug`}
+                >
+                  Chat with us on WhatsApp
+                </h3>
 
-                  {/* I am contacting as */}
-                  <div>
-                    <label
-                      htmlFor="role"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                    >
-                      I am contacting as <span className="text-[#8E6B29]">*</span>
-                    </label>
-                    <select
-                      id="role"
-                      name="role"
-                      required
-                      value={formData.role}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.role)}
-                      aria-describedby={errors.role ? 'role-error' : undefined}
-                      className={`w-full bg-[#FAF8F4] border ${
-                        errors.role ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                      } px-4 py-3 text-sm text-[#0D1B2A] transition-colors ${focus}`}
-                    >
-                      <option value="Hospital">Hospital</option>
-                      <option value="Patient">Patient</option>
-                      <option value="Healthcare Professional">Healthcare Professional</option>
-                      <option value="Other">Other</option>
-                    </select>
-                    {errors.role && (
-                      <p id="role-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                        {errors.role}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed">
+                  Start a direct conversation on WhatsApp for hospital partnerships, insurance desk support, claim appeal queries, or patient assistance.
+                </p>
 
-                {/* Subject */}
-                <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                  >
-                    Subject <span className="text-[#8E6B29]">*</span>
-                  </label>
-                  <input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    required
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="e.g., Hospital empanelment, insurance desk support, or claim appeal"
-                    aria-invalid={Boolean(errors.subject)}
-                    aria-describedby={errors.subject ? 'subject-error' : undefined}
-                    className={`w-full bg-[#FAF8F4] border ${
-                      errors.subject ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                    } px-4 py-3 text-sm text-[#0D1B2A] placeholder:text-[#526071]/70 transition-colors ${focus}`}
-                  />
-                  {errors.subject && (
-                    <p id="subject-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                      {errors.subject}
-                    </p>
-                  )}
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#0D1B2A] mb-2"
-                  >
-                    Message <span className="text-[#8E6B29]">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell us how we can assist your hospital, practice, or claim request..."
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? 'message-error' : undefined}
-                    className={`w-full bg-[#FAF8F4] border ${
-                      errors.message ? 'border-[#991B1B]' : 'border-[#0D1B2A]/25'
-                    } px-4 py-3 text-sm text-[#0D1B2A] placeholder:text-[#526071]/70 transition-colors resize-y ${focus}`}
-                  />
-                  {errors.message && (
-                    <p id="message-error" className="mt-1.5 text-xs font-medium text-[#991B1B]">
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
+                <p className="text-xs font-medium text-[#526071]">
+                  WhatsApp Number: <span className="text-[#0D1B2A]">{WHATSAPP_NUMBER}</span>
+                </p>
 
                 <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className={`group inline-flex items-center justify-center gap-3 bg-[#B8924A] hover:bg-[#C9A35B] disabled:opacity-65 text-[#0D1B2A] font-semibold py-4 px-8 text-sm tracking-wide transition-all duration-300 ${focus}`}
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group inline-flex items-center justify-center gap-3 bg-[#B8924A] hover:bg-[#C9A35B] text-[#0D1B2A] font-semibold py-4 px-8 text-sm tracking-wide transition-all duration-300 ${focus}`}
                   >
-                    {status === 'submitting' ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Validating Inquiry...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Submit Message</span>
-                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                      </>
-                    )}
-                  </button>
+                    <MessageCircle className="w-4 h-4 stroke-[2]" />
+                    <span>Chat on WhatsApp</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
                 </div>
-              </form>
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
-
-      
 
       {/* =====================================================================
           5. LOCATION / SERVICE AREAS — Editorial Ledger Across Six Cities
@@ -628,8 +325,6 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
-
-      
     </div>
   );
 }
