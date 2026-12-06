@@ -166,9 +166,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-12"
         >
-          <div className="col-span-4 border-l border-[#0D1B2A]/[0.04]" />
-          <div className="col-span-4 border-l border-[#0D1B2A]/[0.04]" />
-          <div className="col-span-4 border-l border-r border-[#0D1B2A]/[0.04]" />
+          
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-12 pt-14 pb-20 lg:pt-24 lg:pb-28">
