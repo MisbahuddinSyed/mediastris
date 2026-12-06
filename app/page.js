@@ -563,7 +563,7 @@ export default function HomePage() {
         {/* Subtle geometric corner line */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 w-1/3 h-full border-l border-white/[0.06]"
+          className="hidden lg:block pointer-events-none absolute top-0 right-0 w-1/3 h-full border-l border-white/[0.06]"
         />
 
         <Reveal className="relative max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
