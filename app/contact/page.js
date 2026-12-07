@@ -106,7 +106,7 @@ const serviceAreas = [
 ];
 
 // Replace with your WhatsApp number in international format without '+' or spaces, e.g. '919876543210'
-const WHATSAPP_NUMBER = '[WhatsApp Number Placeholder — Add in Config]';
+const WHATSAPP_NUMBER = '919920451586';
 const WHATSAPP_DEFAULT_MESSAGE = encodeURIComponent(
   'Hello Mediastris Healthcare LLP, I would like to connect regarding an inquiry.'
 );

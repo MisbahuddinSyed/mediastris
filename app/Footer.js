@@ -54,8 +54,8 @@ const Footer = () => {
             <h5 className="text-xs uppercase tracking-[0.18em] text-[#D4AF6A] font-semibold mb-4">
               Support
             </h5>
-            <p className="text-xs text-slate-300">Email: xyz@abc.com</p>
-            <p className="text-xs text-slate-300 mt-2">Helpdesk: 123456789</p>
+            <p className="text-xs text-slate-300">Email: Info.mediastrishealthcarellp@gmail.com</p>
+            <p className="text-xs text-slate-300 mt-2">Helpdesk: +91 9920451586</p>
           </div>
         </div>
 
