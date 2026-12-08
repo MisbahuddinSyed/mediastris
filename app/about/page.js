@@ -77,7 +77,7 @@ const leaders = [
   },
   {
     name: 'Muskan Khan',
-    role: 'Founder & Legal Advisor',
+    role: 'Legal Advisor',
     text: 'A versatile professional with a unique blend of experience in journalism, healthcare, and law, she began her career as a journalist before transitioning into the healthcare sector, where she gained extensive expertise in healthcare administration, patient support, insurance processes, and hospital coordination. Driven by a passion for healthcare and regulatory excellence, she pursued an LL.B., and LLM in Criminology. Further strengthening her understanding of legal and compliance matters. As the Founder and Legal Advisor of Mediastris Healthcare LLP, she plays a key role by providing support in strategic planning, healthcare consulting, legal advisory, quality management, and organizational development, contributing to the company\'s vision of delivering quality, transparency, and innovation in healthcare services.',
   },
   {
@@ -87,7 +87,7 @@ const leaders = [
   },
 
   {
-    role: 'Legal AdvisorsTeam ',
+    role: 'Legal Team ',
     members: [
       'Advocate Salik Khan',
       'Advocate Ayman Khan',
